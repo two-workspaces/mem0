@@ -32,6 +32,7 @@ for attempt in range(60):  # up to 5 minutes while Postgres starts
         sys.exit(0)
     except psycopg.OperationalError as e:
         last = str(e).strip().splitlines()[-1] if str(e).strip() else e.__class__.__name__
+        last = last.split("FATAL:")[-1].strip()
         if "password authentication failed" in last or "does not exist" in last:
             print(f"Postgres refused the connection: {last}. Check POSTGRES_USER, POSTGRES_PASSWORD "
                   "and POSTGRES_DB on the Mem0 service against the Postgres service.")
