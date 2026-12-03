@@ -1,0 +1,43 @@
+# Builds the two images the Railway template deploys (the API and the dashboard), so a deploy
+# pulls finished images instead of building on Railway's builders. Each push to main gets
+# ghcr.io/<this repo>:<short sha> and ghcr.io/<this repo>-dashboard:<short sha>; point
+# template-config.json at them, then republish.
+name: Image
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["README.md", "template-*.json", "icon.*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  image:
+    if: github.repository_owner == 'two-workspaces'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - suffix: ""
+            file: Dockerfile
+          - suffix: "-dashboard"
+            file: dashboard/Dockerfile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - run: echo "SHORT_SHA=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.file }}
+          push: true
+          platforms: linux/amd64
+          tags: ghcr.io/${{ github.repository }}${{ matrix.suffix }}:${{ env.SHORT_SHA }},ghcr.io/${{ github.repository }}${{ matrix.suffix }}:latest
+          labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
+          cache-from: type=gha,scope=img${{ matrix.suffix }}
+          cache-to: type=gha,mode=max,scope=img${{ matrix.suffix }}
