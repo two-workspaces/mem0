@@ -2,7 +2,7 @@
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/mem0-server?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=mem0)
 
-Mem0 is the open-source memory layer for AI agents and assistants. Your app sends it the messages of a conversation; Mem0 uses a language model to pull out the facts worth keeping ("is vegetarian", "prefers short answers", "works on the billing service"), stores them per user, agent or run, updates or drops old ones when new information contradicts them, and gives back the relevant memories for the next prompt through a vector search. It is licensed Apache-2.0. This template runs Mem0 2.2.1's self-hosted server on Railway: the REST API, the dashboard and Postgres with pgvector, with logins and API keys required from the first boot.
+[Mem0](https://github.com/mem0ai/mem0) is the open-source memory layer for AI agents and assistants. Your app sends it the messages of a conversation; Mem0 uses a language model to pull out the facts worth keeping ("is vegetarian", "prefers short answers", "works on the billing service"), stores them per user, agent or run, updates or drops old ones when new information contradicts them, and gives back the relevant memories for the next prompt through a vector search. It is licensed Apache-2.0. This template runs Mem0 2.2.1's self-hosted server on Railway: the REST API, the dashboard and Postgres with pgvector, with logins and API keys required from the first boot.
 
 This is a community template, not made or supported by Mem0.
 
